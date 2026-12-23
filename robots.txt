@@ -1,2 +1,21 @@
 User-agent: *
 Allow: /
+
+# Permitir citacion en motores de busqueda e IA
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Reemplazar por dominio propio (.com.ar / .ar) cuando se conecte
+Sitemap: https://chiruchip.vercel.app/sitemap.xml

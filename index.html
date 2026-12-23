@@ -3,42 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ChiruChip | Chipeado de ramas y volteo en altura en Villa Pehuenia-Moquehue</title>
-  <meta name="description" content="Servicio móvil de chipeado de ramas (reducción 10 a 1), volteo en altura, trozado y picado de leña en Villa Pehuenia-Moquehue y sur de Neuquén. Factura, seguro y ART al día.">
+  <title>Chipeado y Volteo en Villa Pehuenia-Moquehue | ChiruChip</title>
+  <meta name="description" content="Chipeado de ramas (10 a 1), volteo en altura y leña a domicilio en Villa Pehuenia-Moquehue y sur de Neuquén. Factura, seguro y ART. Cotizá por WhatsApp.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="ChiruChip">
   <meta name="theme-color" content="#7D2F3D">
-  <link rel="icon" type="image/png" href="assets/img/logo-circular.png">
+
+  <!-- Reemplazar por dominio propio (.com.ar / .ar) cuando se conecte -->
+  <link rel="canonical" href="https://chiruchip.vercel.app/">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+
+  <!-- Preload imagen LCP del hero -->
+  <link
+    rel="preload"
+    as="image"
+    href="assets/img/hero-chipeadora.webp"
+    imagesrcset="assets/img/hero-chipeadora-800.webp 800w, assets/img/hero-chipeadora.webp 1280w"
+    imagesizes="(max-width: 767px) 100vw, 48vw"
+    fetchpriority="high"
+  >
 
   <!-- Open Graph / WhatsApp preview -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:site_name" content="ChiruChip">
+  <meta property="og:url" content="https://chiruchip.vercel.app/">
   <meta property="og:title" content="ChiruChip | Chipeado 10 a 1 y volteo en altura">
   <meta property="og:description" content="Vamos con chipeadora, picadora hidráulica y equipo de altura hasta tu terreno en Villa Pehuenia-Moquehue y sur de Neuquén. Factura, seguro y ART.">
-  <meta property="og:image" content="assets/img/og-chiruchip.jpg">
+  <meta property="og:image" content="https://chiruchip.vercel.app/assets/img/og-chiruchip.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Equipo móvil de ChiruChip con chipeadora trabajando en Villa Pehuenia-Moquehue">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ChiruChip | Villa Pehuenia-Moquehue">
+  <meta name="twitter:title" content="Chipeado y Volteo en Villa Pehuenia-Moquehue | ChiruChip">
   <meta name="twitter:description" content="Chipeado a domicilio (10 a 1), volteo en altura y leña. Cotizá por WhatsApp en 30 segundos.">
-  <meta name="twitter:image" content="assets/img/og-chiruchip.jpg">
+  <meta name="twitter:image" content="https://chiruchip.vercel.app/assets/img/og-chiruchip.jpg">
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts (pesos estrictos) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/css/styles.css">
 
-  <!-- Schema.org JSON-LD (solo datos reales y verificados) -->
+  <!-- Schema.org JSON-LD unificado (@graph con @id) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "LocalBusiness",
+        "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
+        "@id": "https://chiruchip.vercel.app/#business",
         "name": "ChiruChip",
-        "description": "Servicio móvil de chipeado de ramas a domicilio (reducción 10 a 1), volteo y poda en altura, trozado y picado de leña en Villa Pehuenia-Moquehue y sur de Neuquén.",
+        "description": "Servicio móvil de chipeado de ramas a domicilio (reducción 10 a 1), volteo y poda en altura, trozado y picado hidráulico de leña en Villa Pehuenia-Moquehue y sur de Neuquén. Factura, seguro y ART al día.",
+        "url": "https://chiruchip.vercel.app/",
         "telephone": "+5492995805348",
-        "image": "assets/img/og-chiruchip.jpg",
-        "logo": "assets/img/logo-circular.png",
+        "image": "https://chiruchip.vercel.app/assets/img/og-chiruchip.jpg",
+        "logo": "https://chiruchip.vercel.app/assets/img/logo-circular.png",
         "sameAs": [
           "https://www.instagram.com/chiruchip.neuquen/"
         ],
@@ -48,40 +70,163 @@
           "addressRegion": "Neuquén",
           "addressCountry": "AR"
         },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -38.8895,
+          "longitude": -71.1869
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+5492995805348",
+          "contactType": "customer service",
+          "areaServed": "AR",
+          "availableLanguage": "es-AR"
+        },
         "areaServed": [
           { "@type": "City", "name": "Villa Pehuenia-Moquehue" },
           { "@type": "City", "name": "Aluminé" },
           { "@type": "City", "name": "Junín de los Andes" },
-          { "@type": "City", "name": "San Martín de los Andes" }
-        ]
+          { "@type": "City", "name": "San Martín de los Andes" },
+          { "@type": "AdministrativeArea", "name": "Sur de Neuquén" }
+        ],
+        "knowsAbout": [
+          "Chipeado de ramas a domicilio",
+          "Volteo y poda en altura",
+          "Trozado y picado hidráulico de leña",
+          "Prevención de incendios forestales",
+          "Ley Nacional 26.562",
+          "Ley Provincial 3.505 de Neuquén"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Servicios móviles ChiruChip",
+          "itemListElement": [
+            { "@id": "https://chiruchip.vercel.app/#service-chipeado" },
+            { "@id": "https://chiruchip.vercel.app/#service-volteo" },
+            { "@id": "https://chiruchip.vercel.app/#service-trozado" },
+            { "@id": "https://chiruchip.vercel.app/#service-picado" },
+            { "@id": "https://chiruchip.vercel.app/#service-colaborativo" }
+          ]
+        }
       },
       {
         "@type": "Service",
+        "@id": "https://chiruchip.vercel.app/#service-chipeado",
         "name": "Chipeado de ramas a domicilio",
-        "provider": { "@type": "LocalBusiness", "name": "ChiruChip" },
+        "serviceType": "Chipeado de ramas y poda",
+        "provider": { "@id": "https://chiruchip.vercel.app/#business" },
         "areaServed": "Villa Pehuenia-Moquehue y sur de Neuquén",
         "description": "Trituración de ramas y restos de poda en el terreno del cliente con reducción de volumen 10 a 1."
       },
       {
         "@type": "Service",
+        "@id": "https://chiruchip.vercel.app/#service-volteo",
         "name": "Volteo y poda en altura",
-        "provider": { "@type": "LocalBusiness", "name": "ChiruChip" },
+        "serviceType": "Volteo controlado de árboles",
+        "provider": { "@id": "https://chiruchip.vercel.app/#business" },
         "areaServed": "Villa Pehuenia-Moquehue y sur de Neuquén",
         "description": "Desarme controlado de árboles altos con evaluación previa en el predio, seguro y ART al día."
       },
       {
         "@type": "Service",
-        "name": "Trozado y picado de leña",
-        "provider": { "@type": "LocalBusiness", "name": "ChiruChip" },
+        "@id": "https://chiruchip.vercel.app/#service-trozado",
+        "name": "Trozado de leña",
+        "serviceType": "Corte de troncos y rollizos",
+        "provider": { "@id": "https://chiruchip.vercel.app/#business" },
         "areaServed": "Villa Pehuenia-Moquehue y sur de Neuquén",
-        "description": "Corte y partido de troncos y rollizos a domicilio con motosierra y picadora hidráulica propia."
+        "description": "Corte de troncos caídos o rollizos en el mismo terreno a la medida de salamandra, hogar o estufa."
       },
       {
         "@type": "Service",
+        "@id": "https://chiruchip.vercel.app/#service-picado",
+        "name": "Picado de leña",
+        "serviceType": "Partido hidráulico de leña",
+        "provider": { "@id": "https://chiruchip.vercel.app/#business" },
+        "areaServed": "Villa Pehuenia-Moquehue y sur de Neuquén",
+        "description": "Partido de rollizos a domicilio con picadora hidráulica propia, lista para estibar y orear."
+      },
+      {
+        "@type": "Service",
+        "@id": "https://chiruchip.vercel.app/#service-colaborativo",
         "name": "Chipeado Colaborativo entre vecinos",
-        "provider": { "@type": "LocalBusiness", "name": "ChiruChip" },
+        "serviceType": "Jornada comunitaria de chipeado",
+        "provider": { "@id": "https://chiruchip.vercel.app/#business" },
         "areaServed": "Villa Pehuenia-Moquehue y sur de Neuquén",
         "description": "Jornada coordinada entre vecinos de una misma zona para reducir ramas 10 a 1 y dividir gastos."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://chiruchip.vercel.app/#website",
+        "url": "https://chiruchip.vercel.app/",
+        "name": "ChiruChip",
+        "inLanguage": "es-AR",
+        "publisher": { "@id": "https://chiruchip.vercel.app/#business" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://chiruchip.vercel.app/#webpage",
+        "url": "https://chiruchip.vercel.app/",
+        "name": "Chipeado y Volteo en Villa Pehuenia-Moquehue | ChiruChip",
+        "inLanguage": "es-AR",
+        "isPartOf": { "@id": "https://chiruchip.vercel.app/#website" },
+        "about": { "@id": "https://chiruchip.vercel.app/#business" },
+        "author": { "@id": "https://chiruchip.vercel.app/#business" },
+        "datePublished": "2026-12-23",
+        "dateModified": "2026-12-23"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://chiruchip.vercel.app/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Qué pasa con el chip que sale de la máquina?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Según el tipo de rama y el uso del terreno, el chip sirve para senderos, cobertura de suelo para retener humedad o canteros. Acordamos el destino en tu consulta."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Tengo que llevar las ramas a la calle?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Ingresamos con la chipeadora remolcable dentro de tu terreno, chacra o complejo. Por eso te pedimos contarnos cómo es el portón o la pendiente antes de ir."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Hay tarifa fija o cuánto cuesta ir a otra localidad?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No manejamos tarifa fija porque cada terreno, volumen y acceso se evalúa caso por caso. Para traslados fuera de Villa Pehuenia-Moquehue pedimos seña previa antes de salir. También podés armar un Chipeado Colaborativo entre vecinos para dividir gastos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Hacen volteo si el árbol está cerca del techo o cables?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Evaluamos cada caso antes de presupuestar. Trabajamos con seguro, ART al día y experiencia junto a Provincia y Municipio. Mandanos un video corto desde distintos ángulos para indicarte cómo lo abordaríamos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo evito multas por quemar residuos vegetales?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "En temporada de veda de fuego está prohibida la quema de restos vegetales (Ley Nacional 26.562 y Ley Provincial 3.505). Chipear reduce el volumen 10 a 1 en el terreno, sin humo y bajando el riesgo de incendio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Emiten factura?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Emitimos factura y entregamos constancia de seguro y ART cuando el complejo turístico, consorcio, Provincia o municipio lo requiere. Escribinos al 299 580-5348 para confirmar los datos de facturación que necesitás."
+            }
+          }
+        ]
       }
     ]
   }
@@ -94,14 +239,18 @@
   <header class="site-header" id="inicio">
     <div class="container header-inner">
       <a class="brand" href="#inicio" aria-label="ChiruChip inicio">
-        <img src="assets/img/logo-horizontal.png" alt="ChiruChip" width="1500" height="315">
+        <img src="assets/img/logo-horizontal-ui.png" alt="ChiruChip" width="420" height="88">
       </a>
 
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <svg class="icon-menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
           <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
         </svg>
       </button>
 
@@ -111,41 +260,126 @@
         <a href="#zonas">Zonas</a>
         <a href="#trabajos">Trabajos</a>
         <a href="#faq">Preguntas</a>
-        <a class="btn btn-lime btn-sm nav-cta" href="#cotizar">Cotizar ahora</a>
+        <a class="btn btn-lime btn-sm nav-cta" href="#cotizar">Armar consulta 30s</a>
       </nav>
     </div>
   </header>
 
   <main id="contenido-principal">
-    <!-- 2. HERO -->
+    <!-- 2. HERO CON ESCENARIO EN MOVIMIENTO -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">
             <span class="dot-live" aria-hidden="true"></span>
-            Base en Villa Pehuenia-Moquehue, Neuquén
+            Villa Pehuenia-Moquehue, Neuquén
           </p>
-          <h1>Volteo en altura y chipeado a domicilio en Villa Pehuenia-Moquehue y sur de Neuquén.</h1>
+          <h1>Chipeado 10 a 1 y volteo en altura en tu terreno.</h1>
           <p class="hero-lead">
-            Llevamos la chipeadora hasta tu terreno, chacra o complejo. Reducimos las ramas <strong>10 a 1</strong> en el lugar para despejar tu lote sin humo ni viajes de camión.
+            Llevamos chipeadora, picadora hidráulica y equipo de altura hasta tu lote o complejo. Sin humo ni viajes de camión.
           </p>
           <div class="hero-actions">
             <a class="btn btn-lime" href="#cotizar" data-track="hero_cotizador">
-              Armar consulta en 30 segundos
+              Armar consulta 30s
             </a>
             <a class="link-whatsapp" href="https://wa.me/5492995805348?text=Hola%20ChiruChip%2C%20te%20escribo%20desde%20la%20web.%20Necesito%20consultar%20por%20un%20trabajo%20en%20Villa%20Pehuenia-Moquehue." target="_blank" rel="noopener" data-wa-direct="hero">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
               </svg>
-              WhatsApp directo: 299 580-5348
+              WhatsApp: 299 580-5348
             </a>
           </div>
         </div>
 
-        <figure class="hero-media">
-          <img src="assets/img/hero-chipeadora.webp" alt="Chipeadora verde lima y camioneta de ChiruChip trabajando en Villa Pehuenia-Moquehue con lago y montañas de fondo" width="1600" height="1423" fetchpriority="high">
-          <figcaption class="hero-caption">Equipo propio en Villa Pehuenia-Moquehue</figcaption>
-        </figure>
+        <div class="hero-stage" id="hero-stage" role="region" aria-roledescription="carrusel" aria-label="Trabajos en terreno de ChiruChip">
+          <div class="hero-slides">
+            <figure class="hero-slide is-active" data-slide="0" data-caption="Chipeadora propia en Villa Pehuenia-Moquehue">
+              <img
+                src="assets/img/hero-chipeadora.webp"
+                srcset="assets/img/hero-chipeadora-800.webp 800w, assets/img/hero-chipeadora.webp 1280w"
+                sizes="(max-width: 767px) 100vw, 48vw"
+                alt="Chipeadora verde lima y camioneta de ChiruChip trabajando en Villa Pehuenia-Moquehue con lago y montañas de fondo"
+                width="1280"
+                height="1138"
+                fetchpriority="high"
+                style="object-position: 50% 76%;"
+              >
+            </figure>
+
+            <figure class="hero-slide" data-slide="1" data-caption="Volteo controlado en altura junto a cabañas" aria-hidden="true">
+              <img
+                src="assets/img/servicio-volteo.webp"
+                srcset="assets/img/servicio-volteo-800.webp 800w, assets/img/servicio-volteo.webp 960w"
+                sizes="(max-width: 767px) 100vw, 48vw"
+                alt="Operario de ChiruChip realizando poda y volteo controlado en un pino junto a una cabaña"
+                width="960"
+                height="1280"
+                loading="lazy"
+                decoding="async"
+                style="object-position: 50% 34%;"
+              >
+            </figure>
+
+            <figure class="hero-slide" data-slide="2" data-caption="Reducción 10 a 1 en época de nieve o veda" aria-hidden="true">
+              <img
+                src="assets/img/trabajo-despues-chips.webp"
+                srcset="assets/img/trabajo-despues-chips-800.webp 800w, assets/img/trabajo-despues-chips.webp 1100w"
+                sizes="(max-width: 767px) 100vw, 48vw"
+                alt="Chipeadora ChiruChip procesando ramas en terreno nevado entre araucarias"
+                width="1100"
+                height="825"
+                loading="lazy"
+                decoding="async"
+                style="object-position: 50% 58%;"
+              >
+            </figure>
+
+            <figure class="hero-slide" data-slide="3" data-caption="Flota móvil: chipeadora y picadora hidráulica" aria-hidden="true">
+              <img
+                src="assets/img/trabajo-flota.webp"
+                srcset="assets/img/trabajo-flota-800.webp 800w, assets/img/trabajo-flota.webp 1100w"
+                sizes="(max-width: 767px) 100vw, 48vw"
+                alt="Camioneta Hilux, chipeadora verde lima y picadora hidráulica de ChiruChip listas para salir a obra"
+                width="1100"
+                height="978"
+                loading="lazy"
+                decoding="async"
+                style="object-position: 50% 62%;"
+              >
+            </figure>
+          </div>
+
+          <div class="hero-scrim" aria-hidden="true"></div>
+
+          <div class="hero-stage-hud">
+            <div class="hero-stage-meta">
+              <span class="hero-counter" id="hero-counter">01/04</span>
+              <span class="hero-caption-text" id="hero-caption-text">Chipeadora propia en Villa Pehuenia-Moquehue</span>
+            </div>
+
+            <div class="hero-stage-controls">
+              <div class="hero-dots" role="tablist" aria-label="Elegir escena">
+                <button class="hero-dot is-active" type="button" role="tab" aria-selected="true" aria-label="Escena 1: Chipeadora en campo" data-slide-to="0"></button>
+                <button class="hero-dot" type="button" role="tab" aria-selected="false" aria-label="Escena 2: Volteo en altura" data-slide-to="1"></button>
+                <button class="hero-dot" type="button" role="tab" aria-selected="false" aria-label="Escena 3: Chipeado en nieve" data-slide-to="2"></button>
+                <button class="hero-dot" type="button" role="tab" aria-selected="false" aria-label="Escena 4: Flota móvil" data-slide-to="3"></button>
+              </div>
+              <button class="hero-pause" id="hero-pause" type="button" aria-pressed="false" aria-label="Pausar movimiento del hero">
+                <svg class="icon-pause" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                  <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+                </svg>
+                <svg class="icon-play" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-progress" aria-hidden="true">
+            <span class="hero-progress-bar" id="hero-progress-bar"></span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -158,7 +392,7 @@
           </svg>
           <div>
             <strong>Reducción 10 a 1</strong>
-            <span>Diez volúmenes de poda pasan a uno solo en chips</span>
+            <span>Diez volúmenes de ramas quedan en uno de chips</span>
           </div>
         </div>
         <div class="trust-item">
@@ -179,20 +413,19 @@
           </svg>
           <div>
             <strong>Provincia y Municipios</strong>
-            <span>Experiencia real en obras públicas, complejos y lotes</span>
+            <span>Trabajos realizados en obra pública, cabañas y lotes</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 4. PRÓXIMA RUTA CHIRUCHIP -->
-    <section class="section route-section" id="zonas">
+    <section class="section route-section reveal" id="zonas">
       <div class="container">
         <div class="section-head">
-          <p class="section-kicker">Cobertura y logística móvil</p>
-          <h2>Próxima Ruta ChiruChip</h2>
+          <h2>Cobertura móvil y próximas fechas en el sur de Neuquén</h2>
           <p class="section-intro">
-            Base permanente en Villa Pehuenia-Moquehue. Para salir a otras localidades agrupamos pedidos por zona y coordinamos el traslado con <strong>seña previa</strong>.
+            Base fija en Villa Pehuenia-Moquehue. Para otras localidades agrupamos pedidos por zona y confirmamos el traslado con <strong>seña previa</strong>.
           </p>
         </div>
 
@@ -215,7 +448,7 @@
               <p>Salidas programadas con seña previa. Podés sumarte solo o con vecinos.</p>
             </div>
             <button class="btn btn-outline-dark btn-sm js-select-zona" type="button" data-zona="Aluminé">
-              Avisame próxima fecha
+              Pedir próxima fecha
             </button>
           </div>
 
@@ -226,7 +459,7 @@
               <p>Coordinación por ruta con seña previa para terrenos, chacras y complejos.</p>
             </div>
             <button class="btn btn-outline-dark btn-sm js-select-zona" type="button" data-zona="Junín de los Andes">
-              Avisame próxima fecha
+              Pedir próxima fecha
             </button>
           </div>
 
@@ -237,7 +470,7 @@
               <p>Traslados grupales o individuales con seña previa antes de salir.</p>
             </div>
             <button class="btn btn-outline-dark btn-sm js-select-zona" type="button" data-zona="San Martín de los Andes">
-              Avisame próxima fecha
+              Pedir próxima fecha
             </button>
           </div>
 
@@ -255,27 +488,28 @@
       </div>
     </section>
 
-    <!-- 5. LOS 4 SERVICIOS EN UNA VISTA -->
-    <section class="section surface-white" id="servicios">
+    <!-- 5. LOS 4 SERVICIOS + TL;DR GEO -->
+    <section class="section surface-white reveal" id="servicios">
       <div class="container">
         <div class="section-head">
-          <p class="section-kicker">Un solo equipo móvil</p>
-          <h2>Los 4 servicios en tu terreno</h2>
+          <h2>Servicios de chipeado, volteo y leña en Villa Pehuenia-Moquehue</h2>
           <p class="section-intro">
-            No trabajamos con tarifa fija: cada presupuesto se evalúa según el predio, el volumen, el acceso y el servicio que necesitás resolver.
+            <strong>ChiruChip</strong> es un servicio móvil con equipo propio, factura, seguro y ART en Villa Pehuenia-Moquehue y el sur de Neuquén. No tenemos tarifa fija: cada presupuesto depende del volumen, el terreno y el acceso.
           </p>
         </div>
 
         <div class="services-list">
           <article class="service-row">
             <div class="service-media">
-              <img src="assets/img/servicio-chipeado.webp" alt="Chipeadora remolcable ChiruChip trabajando en un bosque patagónico" width="960" height="854" loading="lazy">
+              <img src="assets/img/servicio-chipeado.webp" alt="Chipeadora remolcable ChiruChip trabajando en un bosque patagónico" width="960" height="854" loading="lazy" decoding="async">
             </div>
             <div class="service-body">
               <p class="service-num">01</p>
               <h3>Chipeado de ramas a domicilio</h3>
-              <p>Trituramos las ramas de poda directo dentro de tu terreno y reducimos el volumen 10 a 1. Evitás quemar en época de veda de fuego y ahorrás viajes de camión llenos de ramas sueltas.</p>
-              <p class="service-note">Conviene informar: cómo es el portón o pendiente de ingreso para la chipeadora remolcable.</p>
+              <p>Trituramos las ramas de poda dentro de tu terreno y reducimos el volumen 10 a 1. Evitás quemar en temporada de veda y ahorrás viajes de camión llenos de ramas sueltas.</p>
+              <p class="service-note">
+                <strong>Qué ayuda informar:</strong> ancho del portón y pendiente de ingreso para la chipeadora remolcable.
+              </p>
               <button class="link-action js-select-servicio" type="button" data-servicio="Chipeado de ramas">
                 Cotizar chipeado
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
@@ -285,13 +519,15 @@
 
           <article class="service-row">
             <div class="service-media">
-              <img src="assets/img/servicio-volteo.webp" alt="Operario de ChiruChip realizando poda y volteo en altura en un pino junto a cabaña" width="960" height="1280" loading="lazy">
+              <img src="assets/img/servicio-volteo.webp" alt="Operario de ChiruChip realizando poda y volteo en altura en un pino junto a cabaña" width="960" height="1280" loading="lazy" decoding="async" style="object-position: 50% 34%;">
             </div>
             <div class="service-body">
               <p class="service-num">02</p>
               <h3>Volteo y poda en altura</h3>
-              <p>Desarme controlado de árboles secos, inclinados o cercanos a techos, cercos y caminos internos. Evaluamos cada caso antes de subir y trabajamos con seguro y ART al día.</p>
-              <p class="service-note">Conviene enviar: un video corto del árbol desde distintos ángulos y desde un lugar seguro.</p>
+              <p>Desarmamos de forma controlada árboles secos, inclinados o cerca de techos, cercos y caminos internos. Revisamos cada caso antes de subir y trabajamos con seguro y ART al día.</p>
+              <p class="service-note">
+                <strong>Qué ayuda enviar:</strong> un video corto del árbol desde distintos ángulos y un lugar seguro.
+              </p>
               <button class="link-action js-select-servicio" type="button" data-servicio="Volteo en altura">
                 Cotizar volteo en altura
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
@@ -301,13 +537,15 @@
 
           <article class="service-row">
             <div class="service-media">
-              <img src="assets/img/servicio-trozado.webp" alt="Troncos preparados para trozado de leña frente al lago y montañas" width="960" height="854" loading="lazy">
+              <img src="assets/img/servicio-trozado.webp" alt="Troncos preparados para trozado de leña frente al lago y montañas" width="960" height="854" loading="lazy" decoding="async">
             </div>
             <div class="service-body">
               <p class="service-num">03</p>
               <h3>Trozado de leña</h3>
-              <p>Cortamos troncos caídos o rollizos en el mismo terreno a la medida de tu salamandra, hogar o estufa. Podés combinarlo con volteo en altura y chipeado en una sola jornada.</p>
-              <p class="service-note">Conviene enviar: fotos amplias del volumen de troncos y ubicación del lote.</p>
+              <p>Cortamos troncos caídos o rollizos en tu mismo lote a la medida de tu salamandra, hogar o estufa. Podés sumarlo al volteo y al chipeado en una sola visita.</p>
+              <p class="service-note">
+                <strong>Qué ayuda enviar:</strong> fotos amplias del volumen de troncos y la ubicación del lote.
+              </p>
               <button class="link-action js-select-servicio" type="button" data-servicio="Trozado de leña">
                 Cotizar trozado de leña
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
@@ -317,13 +555,15 @@
 
           <article class="service-row">
             <div class="service-media">
-              <img src="assets/img/servicio-picado.webp" alt="Operario usando picadora hidráulica propia de ChiruChip en terreno" width="960" height="854" loading="lazy">
+              <img src="assets/img/servicio-picado.webp" alt="Operario usando picadora hidráulica propia de ChiruChip en terreno" width="960" height="854" loading="lazy" decoding="async">
             </div>
             <div class="service-body">
               <p class="service-num">04</p>
               <h3>Picado de leña</h3>
               <p>Vamos con picadora hidráulica propia hasta tu casa, chacra o complejo y partimos los rollizos en leña pareja lista para estibar y orear antes del invierno.</p>
-              <p class="service-note">Conviene informar: tipo de madera aproximado y si el lugar permite acercar la picadora.</p>
+              <p class="service-note">
+                <strong>Qué ayuda informar:</strong> tipo de madera aproximado y si se puede acercar la picadora.
+              </p>
               <button class="link-action js-select-servicio" type="button" data-servicio="Picado de leña">
                 Cotizar picado de leña
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
@@ -334,41 +574,40 @@
       </div>
     </section>
 
-    <!-- 6. CHIPEADO COLABORATIVO -->
-    <section class="section band-burgundy" id="colaborativo">
+    <!-- 6. CHIPEADO COLABORATIVO (Eyebrow #2) -->
+    <section class="section band-burgundy reveal" id="colaborativo">
       <div class="container split-grid">
         <div class="split-copy">
-          <p class="section-kicker kicker-lime">Modalidad activa entre vecinos</p>
+          <p class="section-kicker kicker-lime">Entre vecinos</p>
           <h2>Chipeado Colaborativo: dividan gastos en una sola jornada</h2>
           <p>
-            Si varios vecinos de la misma cuadra o loteo en Villa Pehuenia-Moquehue tienen poda acumulada, trabajamos en conjunto en el barrio. Llevamos la chipeadora una sola vez, reducimos las ramas 10 a 1 sin humo y después dividen los gastos o el importe total del trabajo.
+            Si varios vecinos de la misma cuadra o loteo en Villa Pehuenia-Moquehue juntaron poda, vamos una sola vez al barrio. Reducimos las ramas 10 a 1 sin humo y después dividen el importe total entre todos.
           </p>
           <ol class="steps-inline">
             <li><strong>1. Se organizan</strong> entre vecinos cercanos con ramas listas.</li>
             <li><strong>2. Mandan fotos</strong> de cada frente y cómo es el acceso.</li>
-            <li><strong>3. Resolvemos en el día</strong> y reparten el costo total entre todos.</li>
+            <li><strong>3. Resolvemos en el día</strong> y reparten el gasto total.</li>
           </ol>
           <button class="btn btn-lime js-select-colab" type="button">
             Coordinar en mi barrio
           </button>
-          <p class="micro-note">Para grupos en otras localidades fuera de Villa Pehuenia-Moquehue se coordina traslado con seña previa.</p>
+          <p class="micro-note">Fuera de Villa Pehuenia-Moquehue coordinamos la salida con seña previa.</p>
         </div>
 
         <figure class="split-media">
-          <img src="assets/img/colaborativo-vecinos.webp" alt="Jornada comunitaria de chipeado colaborativo con vecinos y equipo ChiruChip" width="1200" height="900" loading="lazy">
+          <img src="assets/img/colaborativo-vecinos.webp" alt="Jornada comunitaria de chipeado colaborativo con vecinos y equipo ChiruChip" width="1100" height="825" loading="lazy" decoding="async">
           <figcaption>Jornada de trabajo conjunto en terreno</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- 7. TRABAJOS REALES (ANTES Y DESPUÉS) -->
-    <section class="section" id="trabajos">
+    <!-- 7. TRABAJOS REALES + TABLA COMPARATIVA GEO -->
+    <section class="section reveal" id="trabajos">
       <div class="container">
         <div class="section-head">
-          <p class="section-kicker">Obra real en la cordillera</p>
-          <h2>Del montón de ramas al terreno despejado</h2>
+          <h2>Trabajos reales: antes y después del chipeado 10 a 1</h2>
           <p class="section-intro">
-            Registros reales del equipo trabajando en Villa Pehuenia-Moquehue y localidades del sur de Neuquén.
+            Registros del equipo en Villa Pehuenia-Moquehue y localidades del sur de Neuquén.
           </p>
         </div>
 
@@ -380,40 +619,81 @@
 
         <div class="ba-grid" data-view="ambos">
           <figure class="ba-item ba-antes">
-            <img src="assets/img/trabajo-antes-ramas.webp" alt="Ramas acumuladas cerca de postes y cerco antes del chipeado" width="1100" height="978" loading="lazy">
+            <img src="assets/img/trabajo-antes-ramas.webp" alt="Ramas acumuladas cerca de postes y cerco antes del chipeado" width="1100" height="978" loading="lazy" decoding="async">
             <figcaption><span class="ba-tag">Antes</span> Ramas secas apiladas junto a cercos y tendidos.</figcaption>
           </figure>
           <figure class="ba-item ba-despues">
-            <img src="assets/img/trabajo-despues-chips.webp" alt="Chipeadora ChiruChip procesando ramas en terreno nevado" width="1100" height="825" loading="lazy">
+            <img src="assets/img/trabajo-despues-chips.webp" alt="Chipeadora ChiruChip procesando ramas en terreno nevado" width="1100" height="825" loading="lazy" decoding="async">
             <figcaption><span class="ba-tag ba-tag-lime">Después</span> Chipeado en el lugar con reducción 10 a 1, sin humo.</figcaption>
           </figure>
         </div>
 
         <div class="gallery-strip">
           <figure>
-            <img src="assets/img/trabajo-lena-lista.webp" alt="Leña trozada y picada estibada junto a cabaña" width="1100" height="978" loading="lazy">
+            <img src="assets/img/trabajo-lena-lista.webp" alt="Leña trozada y picada estibada junto a cabaña" width="1100" height="978" loading="lazy" decoding="async">
             <figcaption>Leña lista y patio despejado para el invierno</figcaption>
           </figure>
           <figure>
-            <img src="assets/img/trabajo-flota.webp" alt="Camioneta, chipeadora verde lima y picadora hidráulica de ChiruChip" width="1100" height="978" loading="lazy">
+            <img src="assets/img/trabajo-flota.webp" alt="Camioneta, chipeadora verde lima y picadora hidráulica de ChiruChip" width="1100" height="978" loading="lazy" decoding="async">
             <figcaption>Equipo propio móvil: chipeadora y picadora hidráulica</figcaption>
           </figure>
           <figure>
-            <img src="assets/img/trabajo-institucional.webp" alt="Jornada operativa de ChiruChip con vecinos e instituciones" width="1100" height="825" loading="lazy">
+            <img src="assets/img/trabajo-institucional.webp" alt="Jornada operativa de ChiruChip con vecinos e instituciones" width="1100" height="825" loading="lazy" decoding="async">
             <figcaption>Jornadas comunitarias e institucionales en terreno</figcaption>
           </figure>
+        </div>
+
+        <div class="compare-block">
+          <h3>Comparativa rápida: ¿qué hacer con las ramas de poda?</h3>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Comparativa de opciones para manejar restos de poda">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">Criterio</th>
+                  <th scope="col" class="col-highlight">Chipeado en el lugar (ChiruChip)</th>
+                  <th scope="col">Retiro en camión</th>
+                  <th scope="col">Quema de ramas</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Reducción de volumen</th>
+                  <td class="col-highlight">10 a 1 en el mismo lote</td>
+                  <td>1 a 1 (requiere varios viajes)</td>
+                  <td>Deja ceniza y brasas</td>
+                </tr>
+                <tr>
+                  <th scope="row">Apto en veda de fuego</th>
+                  <td class="col-highlight">Sí, sin humo ni llama</td>
+                  <td>Sí, según logística disponible</td>
+                  <td>No. Prohibido por Ley Nacional 26.562 y Ley Provincial 3.505</td>
+                </tr>
+                <tr>
+                  <th scope="row">Destino del material</th>
+                  <td class="col-highlight">Chips para senderos, suelo o canteros</td>
+                  <td>Se retira fuera del terreno</td>
+                  <td>Se pierde el material vegetal</td>
+                </tr>
+                <tr>
+                  <th scope="row">Trabajo entre vecinos</th>
+                  <td class="col-highlight">Sí, Chipeado Colaborativo</td>
+                  <td>Difícil de agrupar por volumen</td>
+                  <td>Riesgo alto de incendio</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- 8. COTIZADOR RÁPIDO DE 30 SEGUNDOS -->
-    <section class="section surface-white" id="cotizar">
+    <section class="section surface-white reveal" id="cotizar">
       <div class="container">
         <div class="section-head">
-          <p class="section-kicker">Sin registro ni formularios largos</p>
           <h2>Armá tu consulta por WhatsApp en 30 segundos</h2>
           <p class="section-intro">
-            Elegí tus opciones y te preparamos el mensaje listo para enviar al <strong>299 580-5348</strong>. Evaluamos cada terreno por separado porque no trabajamos con tarifa fija.
+            Elegí tus opciones y preparamos el mensaje listo para el <strong>299 580-5348</strong>. Evaluamos cada terreno por separado porque no trabajamos con tarifa fija.
           </p>
         </div>
 
@@ -476,10 +756,10 @@
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
               </svg>
-              Enviar consulta por WhatsApp
+              Enviar por WhatsApp
             </a>
             <p class="summary-tip">
-              En el chat te recomendamos sumar 2 fotos de las ramas o árbol y una del portón de entrada para evaluar más rápido.
+              En el chat sumá 2 fotos de las ramas o del árbol y una del portón de entrada para evaluar más rápido.
             </p>
             <button class="btn-text-copy" type="button" id="copy-preview">Copiar mensaje</button>
             <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
@@ -489,10 +769,9 @@
     </section>
 
     <!-- 9. CÓMO TRABAJAMOS + FAQ -->
-    <section class="section" id="faq">
+    <section class="section reveal" id="faq">
       <div class="container">
         <div class="section-head">
-          <p class="section-kicker">Proceso simple</p>
           <h2>Cómo trabajamos y preguntas frecuentes</h2>
         </div>
 
@@ -517,52 +796,52 @@
         <div class="faq-list">
           <details>
             <summary>¿Qué pasa con el chip que sale de la máquina?</summary>
-            <p>Según el tipo de rama y el uso del terreno, el chip se puede aprovechar para senderos, cobertura de suelo para retener humedad o canteros. Evaluamos el destino final en tu consulta.</p>
+            <p>Según el tipo de rama y el uso del terreno, el chip sirve para senderos, cobertura de suelo para retener humedad o canteros. Acordamos el destino en tu consulta.</p>
           </details>
           <details>
             <summary>¿Tengo que llevar las ramas a la calle?</summary>
-            <p>No. Ingresamos con la chipeadora remolcable dentro de tu terreno, chacra o complejo. Por eso te pedimos que nos cuentes cómo es el portón o la pendiente antes de ir.</p>
+            <p>No. Ingresamos con la chipeadora remolcable dentro de tu terreno, chacra o complejo. Por eso te pedimos contarnos cómo es el portón o la pendiente antes de ir.</p>
           </details>
           <details>
             <summary>¿Hay tarifa fija o cuánto cuesta ir a otra localidad?</summary>
-            <p>No manejamos un importe fijo porque cada terreno, volumen y acceso se evalúa caso por caso. Para traslados fuera de Villa Pehuenia-Moquehue pedimos una seña previa antes de salir. También podés armar un Chipeado Colaborativo entre vecinos para dividir gastos o el importe total.</p>
+            <p>No manejamos tarifa fija porque cada terreno, volumen y acceso se evalúa caso por caso. Para traslados fuera de Villa Pehuenia-Moquehue pedimos seña previa antes de salir. También podés armar un Chipeado Colaborativo entre vecinos para dividir gastos.</p>
           </details>
           <details>
             <summary>¿Hacen volteo si el árbol está cerca del techo o cables?</summary>
-            <p>Evaluamos cada caso antes de presupuestar. Contamos con seguro, ART al día y experiencia trabajando con Provincia y Municipio. Mandanos un video corto desde distintos ángulos para indicarte cómo lo abordaríamos.</p>
+            <p>Evaluamos cada caso antes de presupuestar. Trabajamos con seguro, ART al día y experiencia junto a Provincia y Municipio. Mandanos un video corto desde distintos ángulos para indicarte cómo lo abordaríamos.</p>
           </details>
           <details>
             <summary>¿Cómo evito multas por quemar residuos vegetales?</summary>
-            <p>Durante la temporada de veda de fuego está prohibida la quema de restos vegetales (Ley Nacional 26.562 y Ley Provincial 3.505). Chipear reduce el volumen 10 a 1 directamente en el terreno, sin humo y bajando el riesgo de incendio.</p>
+            <p>En temporada de veda de fuego está prohibida la quema de restos vegetales (Ley Nacional 26.562 y Ley Provincial 3.505). Chipear reduce el volumen 10 a 1 en el terreno, sin humo y bajando el riesgo de incendio.</p>
           </details>
           <details>
             <summary>¿Emiten factura?</summary>
-            <p>Sí, emitimos factura y entregamos constancia de seguro y ART cuando el complejo turístico, consorcio, Provincia o municipio lo requiere. Escribinos al 299 580-5348 para confirmar los datos de facturación que necesitás.</p>
+            <p>Sí. Emitimos factura y entregamos constancia de seguro y ART cuando el complejo turístico, consorcio, Provincia o municipio lo requiere. Escribinos al 299 580-5348 para confirmar los datos de facturación que necesitás.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- 10. BLOQUE B2B E INSTITUCIONAL -->
-    <section class="section surface-white" id="complejos">
+    <!-- 10. BLOQUE B2B E INSTITUCIONAL (Eyebrow #3) -->
+    <section class="section surface-white reveal" id="complejos">
       <div class="container split-grid split-reverse">
         <div class="split-copy">
-          <p class="section-kicker">Complejos, consorcios y organismos públicos</p>
-          <h2>Respaldo formal para ingresar a tu predio u obra</h2>
+          <p class="section-kicker">Complejos y organismos</p>
+          <h2>Mantenimiento forestal para cabañas, complejos y municipios</h2>
           <p>
-            Trabajamos en cabañas, complejos turísticos, loteos y establecimientos rurales de Villa Pehuenia-Moquehue y el sur de Neuquén, además de contar con experiencia junto a Provincia y Municipio.
+            Trabajamos en cabañas, complejos turísticos, loteos y campos de Villa Pehuenia-Moquehue y el sur de Neuquén, además de obras junto a Provincia y Municipio.
           </p>
           <ul class="check-list">
             <li>Equipo propio: chipeadora remolcable, picadora hidráulica y equipo de volteo en altura.</li>
             <li>Facturación formal, seguro y ART al día.</li>
-            <li>Planificación previa de fechas para minimizar molestias a huéspedes o vecinos.</li>
+            <li>Coordinación previa de fechas para no incomodar a huéspedes ni vecinos.</li>
           </ul>
           <button class="btn btn-burgundy js-select-b2b" type="button">
-            Solicitar evaluación para complejo o institución
+            Pedir evaluación para complejo
           </button>
         </div>
         <figure class="split-media">
-          <img src="assets/img/trabajo-b2b-cabanas.webp" alt="Cabaña entre pinos en Villa Pehuenia-Moquehue con parque despejado" width="1100" height="978" loading="lazy">
+          <img src="assets/img/trabajo-b2b-cabanas.webp" alt="Cabaña entre pinos en Villa Pehuenia-Moquehue con parque despejado" width="1100" height="978" loading="lazy" decoding="async">
           <figcaption>Mantenimiento preventivo para cabañas y complejos turísticos</figcaption>
         </figure>
       </div>
@@ -573,15 +852,16 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <img src="assets/img/logo-blanco.png" alt="ChiruChip" width="1998" height="419" loading="lazy">
+        <img src="assets/img/logo-blanco-ui.png" alt="ChiruChip" width="420" height="88" loading="lazy" decoding="async">
         <p>Servicio móvil de chipeado de ramas (10 a 1), volteo en altura, trozado y picado de leña. Factura, seguro y ART al día.</p>
       </div>
 
       <div class="footer-col">
         <h3>Contacto</h3>
         <a href="https://wa.me/5492995805348" target="_blank" rel="noopener" data-wa-direct="footer">WhatsApp: 299 580-5348</a>
+        <a href="tel:+5492995805348" data-wa-direct="tel_footer">Llamar: +54 9 299 580-5348</a>
         <a href="https://www.instagram.com/chiruchip.neuquen/" target="_blank" rel="noopener">Instagram: @chiruchip.neuquen</a>
-        <a href="https://pehueniago.ar" target="_blank" rel="noopener">Ficha en PehueniaGO</a>
+        <a href="https://pehueniago.ar" target="_blank" rel="noopener">Directorio PehueniaGO</a>
       </div>
 
       <div class="footer-col">
@@ -592,7 +872,7 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <p>ChiruChip · Villa Pehuenia-Moquehue, Patagonia Argentina</p>
+      <p>ChiruChip · Villa Pehuenia-Moquehue, Patagonia Argentina · Actualizado el <time datetime="2026-12-23">23 de diciembre de 2026</time></p>
       <a href="#inicio">Volver arriba</a>
     </div>
   </footer>

@@ -3,6 +3,9 @@
 
   const WA_NUMBER = "5492995805348";
   const BASE_LOCALIDAD = "Villa Pehuenia-Moquehue";
+  const HERO_INTERVAL_MS = 6000;
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   window.dataLayer = window.dataLayer || [];
   function track(eventName, payload) {
@@ -16,13 +19,157 @@
     navToggle.addEventListener("click", () => {
       const open = nav.classList.toggle("is-open");
       navToggle.setAttribute("aria-expanded", String(open));
+      navToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
     });
     nav.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         nav.classList.remove("is-open");
         navToggle.setAttribute("aria-expanded", "false");
+        navToggle.setAttribute("aria-label", "Abrir menú");
       });
     });
+  }
+
+  // Hero en movimiento (Ken Burns + crossfade GPU-only + pausa accesible)
+  const heroStage = document.getElementById("hero-stage");
+  if (heroStage) {
+    const slides = Array.from(heroStage.querySelectorAll(".hero-slide"));
+    const dots = Array.from(heroStage.querySelectorAll(".hero-dot"));
+    const counterEl = document.getElementById("hero-counter");
+    const captionEl = document.getElementById("hero-caption-text");
+    const pauseBtn = document.getElementById("hero-pause");
+    const progressBar = document.getElementById("hero-progress-bar");
+
+    let activeIndex = 0;
+    let timerId = null;
+    let userPaused = prefersReducedMotion;
+    let inViewport = true;
+    let tabVisible = !document.hidden;
+
+    function formatCounter(idx) {
+      const current = String(idx + 1).padStart(2, "0");
+      const total = String(slides.length).padStart(2, "0");
+      return current + "/" + total;
+    }
+
+    function restartProgress() {
+      if (!progressBar) return;
+      heroStage.classList.remove("is-progressing");
+      void heroStage.offsetWidth;
+      if (!userPaused && inViewport && tabVisible) {
+        heroStage.classList.add("is-progressing");
+      }
+    }
+
+    function showSlide(idx) {
+      activeIndex = (idx + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const active = i === activeIndex;
+        slide.classList.toggle("is-active", active);
+        slide.setAttribute("aria-hidden", String(!active));
+      });
+      dots.forEach((dot, i) => {
+        const active = i === activeIndex;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-selected", String(active));
+      });
+      if (counterEl) {
+        counterEl.textContent = formatCounter(activeIndex);
+      }
+      if (captionEl) {
+        captionEl.textContent = slides[activeIndex].getAttribute("data-caption") || "";
+      }
+      restartProgress();
+    }
+
+    function stopTimer() {
+      if (timerId !== null) {
+        window.clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function syncPlayback() {
+      const shouldPlay = !userPaused && inViewport && tabVisible;
+      heroStage.classList.toggle("is-paused", !shouldPlay);
+      if (pauseBtn) {
+        pauseBtn.setAttribute("aria-pressed", String(userPaused));
+        pauseBtn.setAttribute(
+          "aria-label",
+          userPaused ? "Reanudar movimiento del hero" : "Pausar movimiento del hero"
+        );
+      }
+      stopTimer();
+      if (shouldPlay) {
+        restartProgress();
+        timerId = window.setInterval(() => {
+          showSlide(activeIndex + 1);
+        }, HERO_INTERVAL_MS);
+      } else {
+        heroStage.classList.remove("is-progressing");
+      }
+    }
+
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const target = Number(dot.getAttribute("data-slide-to"));
+        if (!Number.isNaN(target)) {
+          showSlide(target);
+          if (!userPaused && inViewport && tabVisible) {
+            stopTimer();
+            timerId = window.setInterval(() => {
+              showSlide(activeIndex + 1);
+            }, HERO_INTERVAL_MS);
+          }
+          track("hero_slide_select", { slide: target + 1 });
+        }
+      });
+    });
+
+    if (pauseBtn) {
+      pauseBtn.addEventListener("click", () => {
+        userPaused = !userPaused;
+        syncPlayback();
+      });
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      tabVisible = !document.hidden;
+      syncPlayback();
+    });
+
+    if ("IntersectionObserver" in window) {
+      const heroObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            inViewport = entry.isIntersecting;
+            syncPlayback();
+          });
+        },
+        { threshold: 0.2 }
+      );
+      heroObserver.observe(heroStage);
+    }
+
+    syncPlayback();
+  }
+
+  // Progressive scroll reveal (GPU-only, once, respeta reduced-motion)
+  if (!prefersReducedMotion && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("js-motion");
+    const revealItems = document.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
+    );
+    revealItems.forEach((el) => revealObserver.observe(el));
   }
 
   // Quote builder state
@@ -57,7 +204,6 @@
   }
 
   function syncUI() {
-    // Sync chip buttons with state
     document.querySelectorAll("[data-single]").forEach((group) => {
       const key = group.getAttribute("data-single");
       group.querySelectorAll(".chip").forEach((btn) => {
@@ -86,7 +232,6 @@
     }
   }
 
-  // Bind single-select chip groups
   document.querySelectorAll("[data-single]").forEach((group) => {
     const key = group.getAttribute("data-single");
     group.addEventListener("click", (ev) => {
@@ -97,7 +242,6 @@
     });
   });
 
-  // Bind multi-select services group (always keep at least 1 selected)
   const servGroup = document.querySelector("[data-multi='servicio']");
   if (servGroup) {
     servGroup.addEventListener("click", (ev) => {
@@ -121,7 +265,6 @@
     });
   }
 
-  // Copy preview message
   if (copyBtn) {
     copyBtn.addEventListener("click", async () => {
       const msg = buildMessage();
@@ -137,7 +280,6 @@
     });
   }
 
-  // Track WhatsApp clicks
   if (submitEl) {
     submitEl.addEventListener("click", () => {
       track("click_whatsapp_cotizador", {
@@ -157,11 +299,10 @@
   function scrollToCotizar() {
     const target = document.getElementById("cotizar");
     if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
     }
   }
 
-  // Route buttons preselect locality
   document.querySelectorAll(".js-select-zona").forEach((btn) => {
     btn.addEventListener("click", () => {
       const zona = btn.getAttribute("data-zona");
@@ -174,7 +315,6 @@
     });
   });
 
-  // Service buttons preselect single service
   document.querySelectorAll(".js-select-servicio").forEach((btn) => {
     btn.addEventListener("click", () => {
       const serv = btn.getAttribute("data-servicio");
@@ -186,7 +326,6 @@
     });
   });
 
-  // Colaborativo CTA
   document.querySelectorAll(".js-select-colab").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.servicios = ["Chipeado Colaborativo"];
@@ -197,7 +336,6 @@
     });
   });
 
-  // B2B CTA
   document.querySelectorAll(".js-select-b2b").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.predio = "Complejo / cabañas";
@@ -206,7 +344,6 @@
     });
   });
 
-  // URL parameter ?servicio= support
   const params = new URLSearchParams(window.location.search);
   const urlServ = (params.get("servicio") || "").toLowerCase();
   const servMap = {
@@ -237,7 +374,6 @@
     });
   });
 
-  // Track scroll to Trabajos section once
   const trabajosEl = document.getElementById("trabajos");
   if (trabajosEl && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
